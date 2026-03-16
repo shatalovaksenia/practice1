@@ -5,36 +5,34 @@ import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.widget.Button
 import android.widget.EditText
-import android.widget.TextView
+import android.widget.Toast
 
 class MainActivity : AppCompatActivity() {
 
-    private lateinit var editText: EditText
-    private lateinit var button: Button
+    private lateinit var editTextName: EditText
+    private lateinit var editTextSurname: EditText
+    private lateinit var buttonNext: Button
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
-        // Инициализация view элементов
-        button = findViewById(R.id.button)
-        editText = findViewById(R.id.user_data)
+        editTextName = findViewById(R.id.edit_text_name)
+        editTextSurname = findViewById(R.id.edit_text_surname)
+        buttonNext = findViewById(R.id.button_next)
 
-        // Обработка полученного текста из второго экрана (если есть)
-        if (intent.hasExtra("returned_text")) {
-            val returnedText = intent.getStringExtra("returned_text")
-            //userData.text = returnedText
-            //userData.visibility = TextView.VISIBLE
-        }
+        buttonNext.setOnClickListener {
+            val name = editTextName.text.toString()
+            val surname = editTextSurname.text.toString()
 
-        // Обработка нажатия на кнопку
-        button.setOnClickListener {
-            val text = editText.text.toString()
-
-            // Создаем Intent для открытия второго экрана
-            val intent = Intent(this, MainActivity2::class.java)
-            intent.putExtra("input_text", text)
-            startActivity(intent)
+            if (name.isNotEmpty() && surname.isNotEmpty()) {
+                val intent = Intent(this, MainActivity2::class.java)
+                intent.putExtra("user_name", name)
+                intent.putExtra("user_surname", surname)
+                startActivity(intent)
+            } else {
+                Toast.makeText(this, "Введите имя и фамилию", Toast.LENGTH_SHORT).show()
+            }
         }
     }
 }
